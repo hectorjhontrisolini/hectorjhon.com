@@ -7,8 +7,10 @@ const cookieParser = require('cookie-parser');
 const path = require('path');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
-const SECRET_KEY = 'tu_clave_secreta_super_segura_123';
+require('dotenv').config();
+const SECRET_KEY = process.env.SECRET_KEY;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -90,7 +92,7 @@ app.post('/api/login', (req, res) => {
         const validPass = await bcrypt.compare(password, user.password);
         if (!validPass) return res.status(400).json({ error: 'Contraseña incorrecta' });
         const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, SECRET_KEY, { expiresIn: '2h' });
-        res.cookie('token', token, { httpOnly: true, secure: false });
+        res.cookie('token', token, { httpOnly: true, secure: true, sameSite: 'lax' });
         res.json({ message: 'Login exitoso', role: user.role });
     });
 });
@@ -156,6 +158,20 @@ app.delete('/api/products/:id', authenticateToken, isAdmin, (req, res) => {
 // Páginas
 app.get('/admin', authenticateToken, isAdmin, (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
 app.get('/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'login.html')));
+
+// Redirección 301 de lamparas3d.onrender.com a tienda.hectorjhon.com
+app.use((req, res, next) => {
+    if (req.hostname === 'lamparas3d.onrender.com') {
+        return res.redirect(301, 'https://tienda.hectorjhon.com' + req.originalUrl);
+    }
+    next();
+});
+
+// Agregar canonical link en el head
+app.use((req, res, next) => {
+    res.locals.canonical = 'https://tienda.hectorjhon.com' + req.originalUrl;
+    next();
+});
 
 app.listen(PORT, () => {
     console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
