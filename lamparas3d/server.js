@@ -12,6 +12,15 @@ const PORT = process.env.PORT || 3000;
 require('dotenv').config();
 const SECRET_KEY = process.env.SECRET_KEY;
 
+// Redirección 301 de lamparas3d.onrender.com a tienda.hectorjhon.com
+app.use((req, res, next) => {
+    const host = (req.get('host') || '').split(':')[0];
+    if (host === 'lamparas3d.onrender.com') {
+        return res.redirect(301, 'https://tienda.hectorjhon.com' + req.originalUrl);
+    }
+    next();
+});
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -135,42 +144,6 @@ app.get('/api/products', (req, res) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json(rows);
     });
-});
-
-// Añadir un producto (Solo Admin)
-app.post('/api/products', authenticateToken, isAdmin, (req, res) => {
-    const { nombre, precio, oldPrice, descripcion, img, badge } = req.body;
-    db.run(`INSERT INTO products (nombre, precio, oldPrice, descripcion, img, badge) VALUES (?, ?, ?, ?, ?, ?)`,
-        [nombre, precio, oldPrice || null, descripcion, img, badge || null], function(err) {
-            if (err) return res.status(500).json({ error: err.message });
-            res.status(201).json({ message: 'Producto creado exitosamente', id: this.lastID });
-        });
-});
-
-// Eliminar un producto (Solo Admin)
-app.delete('/api/products/:id', authenticateToken, isAdmin, (req, res) => {
-    db.run(`DELETE FROM products WHERE id = ?`, [req.params.id], function(err) {
-        if (err) return res.status(500).json({ error: err.message });
-        res.json({ message: 'Producto eliminado' });
-    });
-});
-
-// Páginas
-app.get('/admin', authenticateToken, isAdmin, (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
-app.get('/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'login.html')));
-
-// Redirección 301 de lamparas3d.onrender.com a tienda.hectorjhon.com
-app.use((req, res, next) => {
-    if (req.hostname === 'lamparas3d.onrender.com') {
-        return res.redirect(301, 'https://tienda.hectorjhon.com' + req.originalUrl);
-    }
-    next();
-});
-
-// Agregar canonical link en el head
-app.use((req, res, next) => {
-    res.locals.canonical = 'https://tienda.hectorjhon.com' + req.originalUrl;
-    next();
 });
 
 app.listen(PORT, () => {
