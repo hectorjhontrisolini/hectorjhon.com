@@ -1,23 +1,23 @@
-// Variable global que almacenará los productos
+// Variable global que almacenarÃ¡ los productos
 let lamparas = [];
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-// Función para obtener los productos desde la base de datos
+// FunciÃ³n para obtener los productos desde la base de datos
 async function fetchProducts() {
     try {
         // Usamos ruta relativa para que funcione en local y en Render
         const response = await fetch('/api/products'); 
         const data = await response.json();
 
-        // Si la base de datos está vacía, cargamos los productos de ejemplo
+        // Si la base de datos estÃ¡ vacÃ­a, cargamos los productos de ejemplo
         if (data.length === 0) {
             lamparas = [
-                { id: 1, nombre: "Lámpara Canasta en Zig-zag", precio: 80.00, oldPrice: null, descripcion: "17 cm alto x 11 cm diámetro. PETG blanco mate, base PLA, LED RGB con control remoto y App.", img: "img/productos/Lamp_Canasta_A_14 - Cuadrada para Catálogo (1-1).jpg", badge: "Nuevo" },
-                { id: 2, nombre: "Lámpara Coral Orgánica", precio: 55.00, oldPrice: null, descripcion: "Estructura orgánica inspirada en el mar.", img: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=500&q=80", badge: null },
-                { id: 3, nombre: "Lámpara Geometrik", precio: 40.00, oldPrice: 50.00, descripcion: "Líneas rectas y sombras modernas.", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80", badge: "-20%" },
-                { id: 4, nombre: "Linterna Táctica de Mano X9", precio: 60.00, oldPrice: null, descripcion: "Cuerpo impreso en 3D, resistente al agua, 1000 lúmenes.", img: "https://images.unsplash.com/photo-1595238356350-2a6e2d0b5b1d?auto=format&fit=crop&w=500&q=80", badge: "Nuevo" },
-                { id: 5, nombre: "Linterna Frontal para Casco", precio: 35.00, oldPrice: 45.00, descripcion: "Soporte ergonómico impreso en 3D. Ideal para trabajo y aventura.", img: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=500&q=80", badge: "Top Ventas" },
-                { id: 6, nombre: "Linterna con Sensor de Movimiento", precio: 50.00, oldPrice: null, descripcion: "Activación por proximidad. Carcasa impresa en 3D personalizable.", img: "https://images.unsplash.com/photo-1581092160607-4e6a5a2e5c1c?auto=format&fit=crop&w=500&q=80", badge: null }
+                { id: 1, nombre: "LÃ¡mpara Canasta en Zig-zag", precio: 80.00, oldPrice: null, descripcion: "17 cm alto x 11 cm diÃ¡metro. PETG blanco mate, base PLA, LED RGB con control remoto y App.", img: "img/productos/Lamp_Canasta_A_14 - Cuadrada para CatÃ¡logo (1-1).jpg", badge: "Nuevo" },
+                { id: 2, nombre: "LÃ¡mpara Coral OrgÃ¡nica", precio: 55.00, oldPrice: null, descripcion: "Estructura orgÃ¡nica inspirada en el mar.", img: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=500&q=80", badge: null },
+                { id: 3, nombre: "LÃ¡mpara Geometrik", precio: 40.00, oldPrice: 50.00, descripcion: "LÃ­neas rectas y sombras modernas.", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80", badge: "-20%" },
+                { id: 4, nombre: "Linterna TÃ¡ctica de Mano X9", precio: 60.00, oldPrice: null, descripcion: "Cuerpo impreso en 3D, resistente al agua, 1000 lÃºmenes.", img: "https://images.unsplash.com/photo-1595238356350-2a6e2d0b5b1d?auto=format&fit=crop&w=500&q=80", badge: "Nuevo" },
+                { id: 5, nombre: "Linterna Frontal para Casco", precio: 35.00, oldPrice: 45.00, descripcion: "Soporte ergonÃ³mico impreso en 3D. Ideal para trabajo y aventura.", img: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=500&q=80", badge: "Top Ventas" },
+                { id: 6, nombre: "Linterna con Sensor de Movimiento", precio: 50.00, oldPrice: null, descripcion: "ActivaciÃ³n por proximidad. Carcasa impresa en 3D personalizable.", img: "https://images.unsplash.com/photo-1581092160607-4e6a5a2e5c1c?auto=format&fit=crop&w=500&q=80", badge: null }
             ];
         } else {
             lamparas = data;
@@ -26,7 +26,7 @@ async function fetchProducts() {
         renderCatalog();
     } catch (error) {
         console.error("Error al cargar productos:", error);
-        alert("Error de conexión al cargar el catálogo.");
+        alert("Error de conexiÃ³n al cargar el catÃ¡logo.");
     }
 }
 
@@ -40,7 +40,7 @@ function renderCatalog() {
             <div class="relative overflow-hidden h-64 bg-slate-100">
                 <img src="${l.img}" alt="${l.nombre}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy">
                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                    <button onclick="addToCart(${l.id})" class="bg-white text-slate-900 px-6 py-3 rounded-full font-bold shadow-lg hover:bg-indigo-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">Añadir al carrito</button>
+                    <button onclick="addToCart(${l.id})" class="bg-white text-slate-900 px-6 py-3 rounded-full font-bold shadow-lg hover:bg-indigo-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">AÃ±adir al carrito</button>
                 </div>
             </div>
             <div class="p-6">
@@ -61,7 +61,7 @@ function renderCatalog() {
 function openModal(id) {
     const l = lamparas.find(x => x.id === id);
     const modalImg = document.getElementById('modal-img');
-    if (!modalImg) return; // Seguridad por si el modal no está en el HTML
+    if (!modalImg) return; // Seguridad por si el modal no estÃ¡ en el HTML
 
     modalImg.src = l.img;
     document.getElementById('modal-title').innerText = l.nombre;
@@ -122,7 +122,7 @@ if (modalContainer) {
 }
 
 function checkoutWhatsApp() {
-    if(cart.length === 0) return alert("Tu carrito está vacío");
+    if(cart.length === 0) return alert("Tu carrito estÃ¡ vacÃ­o");
     let msg = "Hola, quiero pedir los siguientes productos:%0A";
     cart.forEach(c => {
         msg += `- ${c.nombre} (x${c.qty}) - $${(c.precio * c.qty).toFixed(2)}%0A`;
@@ -133,8 +133,8 @@ function checkoutWhatsApp() {
 }
 
 async function sendOrderToAdmin() {
-    if (cart.length === 0) return alert("Tu carrito está vacío");
-    const email = prompt("Ingresa tu correo (o deja vacío para 'Invitado'):") || 'Invitado';
+    if (cart.length === 0) return alert("Tu carrito estÃ¡ vacÃ­o");
+    const email = prompt("Ingresa tu correo (o deja vacÃ­o para 'Invitado'):") || 'Invitado';
     
     const total = cart.reduce((acc, c) => acc + (c.precio * c.qty), 0);
     
@@ -145,14 +145,14 @@ async function sendOrderToAdmin() {
             body: JSON.stringify({ email, items: cart, total })
         });
         if (res.ok) {
-            alert("✅ Pedido enviado. Revisa el panel de admin.");
+            alert("âœ… Pedido enviado. Revisa el panel de admin.");
             cart = []; updateCart();
-        } else { alert("❌ Error al enviar."); }
+        } else { alert("âŒ Error al enviar."); }
     } catch (error) {
-        alert("❌ Error de conexión.");
+        alert("âŒ Error de conexiÃ³n.");
     }
 }
 
-// INICIALIZACIÓN
+// INICIALIZACIÃ“N
 fetchProducts(); // Llamamos a la base de datos al cargar
 updateCart();    // Actualizamos el carrito guardado
