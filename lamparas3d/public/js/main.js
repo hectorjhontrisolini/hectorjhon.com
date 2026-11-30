@@ -1,7 +1,7 @@
 function formatPEN(amount) {
     const num = Number(amount);
     if (!Number.isFinite(num)) return "S/ 0.00";
-    return `S/ ${num.toFixed(2)}`;
+    return `S/ ${formatPEN(num)}`;
 }
 // Variable global que almacenarÃ¡ los productos
 let lamparas = [];
@@ -17,7 +17,7 @@ async function fetchProducts() {
         // Si la base de datos estÃ¡ vacÃ­a, cargamos los productos de ejemplo
         if (data.length === 0) {
             lamparas = [
-                { id: 1, nombre: "LÃ¡mpara Canasta en Zig-zag", precio: 80.00, oldPrice: null, descripcion: "17 cm alto x 11 cm diÃ¡metro. PETG blanco mate, base PLA, LED RGB con control remoto y App.", img: "img/productos/Lamp_Canasta_A_14 - Cuadrada para CatÃ¡logo (1-1).jpg", badge: "Nuevo" },
+                { id: 1, nombre: "Lámpara Canasta en Zig-zag", precio: 80.00, oldPrice: null, descripcion: "17 cm alto x 11 cm diámetro. PETG blanco mate, base PLA, LED RGB con control remoto y App.", img: "img/productos/Lamp_Canasta_A_14 - Cuadrada para Catálogo (1-1).jpg", badge: "Nuevo" },
                 { id: 2, nombre: "LÃ¡mpara Coral OrgÃ¡nica", precio: 55.00, oldPrice: null, descripcion: "Estructura orgÃ¡nica inspirada en el mar.", img: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=500&q=80", badge: null },
                 { id: 3, nombre: "LÃ¡mpara Geometrik", precio: 40.00, oldPrice: 50.00, descripcion: "LÃ­neas rectas y sombras modernas.", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80", badge: "-20%" },
                 { id: 4, nombre: "Linterna TÃ¡ctica de Mano X9", precio: 60.00, oldPrice: null, descripcion: "Cuerpo impreso en 3D, resistente al agua, 1000 lÃºmenes.", img: "https://images.unsplash.com/photo-1595238356350-2a6e2d0b5b1d?auto=format&fit=crop&w=500&q=80", badge: "Nuevo" },
@@ -53,8 +53,8 @@ function renderCatalog() {
                 <p class="mt-1 text-slate-500 text-sm line-clamp-1">${l.descripcion}</p>
                 <div class="mt-4 flex items-end justify-between">
                     <div>
-                        ${l.oldPrice ? `<span class="text-sm text-slate-400 line-through block">$${l.oldPrice.toFixed(2)}</span>` : ''}
-                        <span class="text-2xl font-extrabold text-slate-900">$${l.precio.toFixed(2)}</span>
+                        ${formatPEN(l.oldPrice ? `<span class="text-sm text-slate-400 line-through block">${l.oldPrice)}</span>` : ''}
+                        <span class="text-2xl font-extrabold text-slate-900">${formatPEN(l.precio)}</span>
                     </div>
                     <button onclick="openModal(${l.id})" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">Ver detalles</button>
                 </div>
@@ -71,7 +71,7 @@ function openModal(id) {
     modalImg.src = l.img;
     document.getElementById('modal-title').innerText = l.nombre;
     document.getElementById('modal-desc').innerText = l.descripcion; // Usamos descripcion
-    document.getElementById('modal-price').innerText = `S/ ${l.precio.toFixed(2)}`;
+    document.getElementById('modal-price').innerText = `S/ ${formatPEN(l.precio)}`;
     document.getElementById('modal-add-btn').onclick = () => { addToCart(l.id); closeModal(); };
     document.getElementById('modal').classList.remove('hidden');
 }
@@ -106,9 +106,9 @@ function updateCart() {
     let total = 0;
     itemsDiv.innerHTML = cart.map(c => {
         total += c.precio * c.qty;
-        return `<div class="flex justify-between items-center border-b border-slate-100 pb-3"><div class="flex items-center gap-3"><img src="${c.img}" class="w-12 h-12 rounded-lg object-cover"><div><p class="font-bold text-sm text-slate-800">${c.nombre}</p><p class="text-xs text-slate-500">Cant: ${c.qty}</p></div></div><p class="font-bold text-slate-800">$${(c.precio * c.qty).toFixed(2)}</p></div>`;
+        return `<div class="flex justify-between items-center border-b border-slate-100 pb-3"><div class="flex items-center gap-3"><img src="${c.img}" class="w-12 h-12 rounded-lg object-cover"><div><p class="font-bold text-sm text-slate-800">${c.nombre}</p><p class="text-xs text-slate-500">Cant: ${c.qty}</p></div></div><p class="font-bold text-slate-800">${formatPEN((c.precio * c.qty))}</p></div>`;
     }).join('');
-    cartTotal.innerText = `S/ ${total.toFixed(2)}`;
+    cartTotal.innerText = `S/ ${formatPEN(total)}`;
 }
 
 // EVENTOS UI (Protegidos para evitar errores si falta un elemento)
@@ -130,10 +130,10 @@ function checkoutWhatsApp() {
     if(cart.length === 0) return alert("Tu carrito estÃ¡ vacÃ­o");
     let msg = "Hola, quiero pedir los siguientes productos:%0A";
     cart.forEach(c => {
-        msg += `- ${c.nombre} (x${c.qty}) - $${(c.precio * c.qty).toFixed(2)}%0A`;
+        msg += `- ${c.nombre} (x${c.qty}) - ${formatPEN((c.precio * c.qty))}%0A`;
     });
     const total = cart.reduce((acc, c) => acc + (c.precio * c.qty), 0);
-    msg += `%0A*Total: $${total.toFixed(2)}*`;
+    msg += `%0A*Total: ${formatPEN(total)}*`;
     window.open(`https://wa.me/51999999999?text=${msg}`, '_blank');
 }
 
