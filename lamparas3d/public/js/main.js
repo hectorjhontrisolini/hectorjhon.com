@@ -17,7 +17,7 @@ async function fetchProducts() {
         // Si la base de datos está vacía, cargamos los productos de ejemplo
         if (data.length === 0) {
             lamparas = [
-                { id: 1, nombre: "Lámpara Canasta en Zig-zag", precio: 80.00, oldPrice: null, descripcion: "17 cm alto x 11 cm diámetro. PETG blanco mate, base PLA, LED RGB con control remoto y App.", img: "img/productos/Lamp_Canasta_A_14 - Cuadrada para Catalogo (1-1).jpg", badge: "Nuevo" },
+                { id: 1, nombre: "Lámpara Canasta en Zig-zag", precio: 80.00, oldPrice: null, descripcion: "17 cm alto x 11 cm diámetro. PETG blanco mate, base PLA, LED RGB con control remoto y App.", img: "img/productos/Lamp_Canasta_A_14_Cuadrada_para_Catalogo_1-1.jpg", badge: "Nuevo" },
                 { id: 2, nombre: "Lámpara Coral Orgánica", precio: 55.00, oldPrice: null, descripcion: "Estructura orgánica inspirada en el mar.", img: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=500&q=80", badge: null },
                 { id: 3, nombre: "Lámpara Geometrik", precio: 40.00, oldPrice: 50.00, descripcion: "Líneas rectas y sombras modernas.", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80", badge: "-20%" },
                 { id: 4, nombre: "Linterna Táctica de Mano X9", precio: 60.00, oldPrice: null, descripcion: "Cuerpo impreso en 3D, resistente al agua, 1000 lúmenes.", img: "https://images.unsplash.com/photo-1595238356350-2a6e2d0b5b1d?auto=format&fit=crop&w=500&q=80", badge: "Nuevo" },
