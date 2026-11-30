@@ -3,26 +3,26 @@ function formatPEN(amount) {
     if (!Number.isFinite(num)) return "S/ 0.00";
     return `S/ ${num.toFixed(2)}`;
 }
-// Variable global que almacenarÃ¡ los productos
+// Variable global que almacenará los productos
 let lamparas = [];
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-// FunciÃ³n para obtener los productos desde la base de datos
+// Función para obtener los productos desde la base de datos
 async function fetchProducts() {
     try {
         // Usamos ruta relativa para que funcione en local y en Render
         const response = await fetch('/api/products'); 
         const data = await response.json();
 
-        // Si la base de datos estÃ¡ vacÃ­a, cargamos los productos de ejemplo
+        // Si la base de datos está vacía, cargamos los productos de ejemplo
         if (data.length === 0) {
             lamparas = [
                 { id: 1, nombre: "Lámpara Canasta en Zig-zag", precio: 80.00, oldPrice: null, descripcion: "17 cm alto x 11 cm diámetro. PETG blanco mate, base PLA, LED RGB con control remoto y App.", img: "img/productos/Lamp_Canasta_A_14 - Cuadrada para Catalogo (1-1).jpg", badge: "Nuevo" },
-                { id: 2, nombre: "LÃ¡mpara Coral OrgÃ¡nica", precio: 55.00, oldPrice: null, descripcion: "Estructura orgÃ¡nica inspirada en el mar.", img: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=500&q=80", badge: null },
-                { id: 3, nombre: "LÃ¡mpara Geometrik", precio: 40.00, oldPrice: 50.00, descripcion: "LÃ­neas rectas y sombras modernas.", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80", badge: "-20%" },
-                { id: 4, nombre: "Linterna TÃ¡ctica de Mano X9", precio: 60.00, oldPrice: null, descripcion: "Cuerpo impreso en 3D, resistente al agua, 1000 lÃºmenes.", img: "https://images.unsplash.com/photo-1595238356350-2a6e2d0b5b1d?auto=format&fit=crop&w=500&q=80", badge: "Nuevo" },
-                { id: 5, nombre: "Linterna Frontal para Casco", precio: 35.00, oldPrice: 45.00, descripcion: "Soporte ergonÃ³mico impreso en 3D. Ideal para trabajo y aventura.", img: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=500&q=80", badge: "Top Ventas" },
-                { id: 6, nombre: "Linterna con Sensor de Movimiento", precio: 50.00, oldPrice: null, descripcion: "ActivaciÃ³n por proximidad. Carcasa impresa en 3D personalizable.", img: "https://images.unsplash.com/photo-1581092160607-4e6a5a2e5c1c?auto=format&fit=crop&w=500&q=80", badge: null }
+                { id: 2, nombre: "Lámpara Coral Orgánica", precio: 55.00, oldPrice: null, descripcion: "Estructura orgánica inspirada en el mar.", img: "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=500&q=80", badge: null },
+                { id: 3, nombre: "Lámpara Geometrik", precio: 40.00, oldPrice: 50.00, descripcion: "Líneas rectas y sombras modernas.", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80", badge: "-20%" },
+                { id: 4, nombre: "Linterna Táctica de Mano X9", precio: 60.00, oldPrice: null, descripcion: "Cuerpo impreso en 3D, resistente al agua, 1000 lúmenes.", img: "https://images.unsplash.com/photo-1595238356350-2a6e2d0b5b1d?auto=format&fit=crop&w=500&q=80", badge: "Nuevo" },
+                { id: 5, nombre: "Linterna Frontal para Casco", precio: 35.00, oldPrice: 45.00, descripcion: "Soporte ergonómico impreso en 3D. Ideal para trabajo y aventura.", img: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=500&q=80", badge: "Top Ventas" },
+                { id: 6, nombre: "Linterna con Sensor de Movimiento", precio: 50.00, oldPrice: null, descripcion: "Activación por proximidad. Carcasa impresa en 3D personalizable.", img: "https://images.unsplash.com/photo-1581092160607-4e6a5a2e5c1c?auto=format&fit=crop&w=500&q=80", badge: null }
             ];
         } else {
             lamparas = data;
@@ -31,7 +31,7 @@ async function fetchProducts() {
         renderCatalog();
     } catch (error) {
         console.error("Error al cargar productos:", error);
-        alert("Error de conexiÃ³n al cargar el catÃ¡logo.");
+        alert("Error de conexión al cargar el catálogo.");
     }
 }
 
@@ -45,7 +45,7 @@ function renderCatalog() {
             <div class="relative overflow-hidden h-64 bg-slate-100">
                 <img src="${l.img}" alt="${l.nombre}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy">
                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                    <button onclick="addToCart(${l.id})" class="bg-white text-slate-900 px-6 py-3 rounded-full font-bold shadow-lg hover:bg-indigo-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">AÃ±adir al carrito</button>
+                    <button onclick="addToCart(${l.id})" class="bg-white text-slate-900 px-6 py-3 rounded-full font-bold shadow-lg hover:bg-indigo-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">Añadir al carrito</button>
                 </div>
             </div>
             <div class="p-6">
@@ -53,7 +53,7 @@ function renderCatalog() {
                 <p class="mt-1 text-slate-500 text-sm line-clamp-1">${l.descripcion}</p>
                 <div class="mt-4 flex items-end justify-between">
                     <div>
-                        ${formatPEN(l.oldPrice ? `<span class="text-sm text-slate-400 line-through block">${l.oldPrice)}</span>` : ''}
+                        ${l.oldPrice ? `<span class="text-sm text-slate-400 line-through block">${formatPEN(l.oldPrice)}</span>` : ''}
                         <span class="text-2xl font-extrabold text-slate-900">${formatPEN(l.precio)}</span>
                     </div>
                     <button onclick="openModal(${l.id})" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">Ver detalles</button>
@@ -66,12 +66,12 @@ function renderCatalog() {
 function openModal(id) {
     const l = lamparas.find(x => x.id === id);
     const modalImg = document.getElementById('modal-img');
-    if (!modalImg) return; // Seguridad por si el modal no estÃ¡ en el HTML
+    if (!modalImg) return; // Seguridad por si el modal no está en el HTML
 
     modalImg.src = l.img;
     document.getElementById('modal-title').innerText = l.nombre;
     document.getElementById('modal-desc').innerText = l.descripcion; // Usamos descripcion
-    document.getElementById('modal-price').innerText = `S/ ${formatPEN(l.precio)}`;
+    document.getElementById('modal-price').innerText = `${formatPEN(l.precio)}`;
     document.getElementById('modal-add-btn').onclick = () => { addToCart(l.id); closeModal(); };
     document.getElementById('modal').classList.remove('hidden');
 }
@@ -108,7 +108,7 @@ function updateCart() {
         total += c.precio * c.qty;
         return `<div class="flex justify-between items-center border-b border-slate-100 pb-3"><div class="flex items-center gap-3"><img src="${c.img}" class="w-12 h-12 rounded-lg object-cover"><div><p class="font-bold text-sm text-slate-800">${c.nombre}</p><p class="text-xs text-slate-500">Cant: ${c.qty}</p></div></div><p class="font-bold text-slate-800">${formatPEN((c.precio * c.qty))}</p></div>`;
     }).join('');
-    cartTotal.innerText = `S/ ${formatPEN(total)}`;
+    cartTotal.innerText = formatPEN(total);
 }
 
 // EVENTOS UI (Protegidos para evitar errores si falta un elemento)
@@ -127,7 +127,7 @@ if (modalContainer) {
 }
 
 function checkoutWhatsApp() {
-    if(cart.length === 0) return alert("Tu carrito estÃ¡ vacÃ­o");
+    if(cart.length === 0) return alert("Tu carrito está vacío");
     let msg = "Hola, quiero pedir los siguientes productos:%0A";
     cart.forEach(c => {
         msg += `- ${c.nombre} (x${c.qty}) - ${formatPEN((c.precio * c.qty))}%0A`;
@@ -138,8 +138,8 @@ function checkoutWhatsApp() {
 }
 
 async function sendOrderToAdmin() {
-    if (cart.length === 0) return alert("Tu carrito estÃ¡ vacÃ­o");
-    const email = prompt("Ingresa tu correo (o deja vacÃ­o para 'Invitado'):") || 'Invitado';
+    if (cart.length === 0) return alert("Tu carrito está vacío");
+    const email = prompt("Ingresa tu correo (o deja vacío para 'Invitado'):") || 'Invitado';
     
     const total = cart.reduce((acc, c) => acc + (c.precio * c.qty), 0);
     
@@ -150,14 +150,14 @@ async function sendOrderToAdmin() {
             body: JSON.stringify({ email, items: cart, total })
         });
         if (res.ok) {
-            alert("âœ… Pedido enviado. Revisa el panel de admin.");
+            alert("✅ Pedido enviado. Revisa el panel de admin.");
             cart = []; updateCart();
-        } else { alert("âŒ Error al enviar."); }
+        } else { alert("❌ Error al enviar."); }
     } catch (error) {
-        alert("âŒ Error de conexiÃ³n.");
+        alert("❌ Error de conexión.");
     }
 }
 
-// INICIALIZACIÃ“N
+// INICIALIZACIÓN
 fetchProducts(); // Llamamos a la base de datos al cargar
 updateCart();    // Actualizamos el carrito guardado
