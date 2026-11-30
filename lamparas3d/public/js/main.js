@@ -1,3 +1,8 @@
+function formatPEN(amount) {
+    const num = Number(amount);
+    if (!Number.isFinite(num)) return "S/ 0.00";
+    return `S/ ${num.toFixed(2)}`;
+}
 // Variable global que almacenarÃ¡ los productos
 let lamparas = [];
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
