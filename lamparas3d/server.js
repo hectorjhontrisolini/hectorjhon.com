@@ -8,6 +8,7 @@ const cookieParser = require('cookie-parser');
 const path = require('path');
 const multer = require('multer');
 const cloudinary = require('cloudinary').v2;
+const { seedProducts } = require('./seed-products');
 
 const PORT = process.env.PORT || 3000;
 const SECRET_KEY = process.env.SECRET_KEY;
@@ -84,6 +85,22 @@ db.serialize(() => {
         password TEXT,
         role TEXT DEFAULT 'client'
     )`);
+
+db.get(`SELECT COUNT(*) AS count FROM products`, (err, row) => {
+    if (err) {
+        console.error('❌ Error al verificar productos:', err.message);
+        return;
+    }
+    if (row && row.count === 0) {
+        seedProducts(db)
+            .then((stats) => {
+                console.log(`✅ Seed de productos aplicado: ${stats.inserted} insertados.`);
+            })
+            .catch((seedErr) => {
+                console.error('❌ Error al aplicar seed de productos:', seedErr.message);
+            });
+    }
+});
 
     db.run(`CREATE TABLE IF NOT EXISTS orders (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
