@@ -8,7 +8,7 @@ const INITIAL_PRODUCTS = [
         oldPrice: 240.00,
         badge: 'Edición Limitada',
         descripcion: 'Lámpara de mesa con diseño lunar en 3D, ideal para crear un ambiente relajante en tu hogar.',
-        img: 'img/productos/Lamp_001_Luna/Lamp_Luna_Mediano_15.webp'
+        img: 'img/productos/Lamp_001_Luna/Lamp_Luna_Mediano_16.webp'
     },
     {
         nombre: 'Tubo Cocos',
@@ -24,7 +24,7 @@ const INITIAL_PRODUCTS = [
         oldPrice: 150.00,
         badge: 'Oferta',
         descripcion: 'Lámpara cuadrada con diseño rayado y torcido, perfecta para espacios modernos.',
-        img: 'img/productos/Lamp_003_Cuadrada_Rayada_Torcida/Lamp_Tubular_Rayada_Torcida_15.webp'
+        img: 'img/productos/Lamp_003_Cuadrada_Rayada_Torcida/Lamp_Tubular_Rayada_Torcida_14.webp'
     },
     {
         nombre: 'Tubo Tornillo',
@@ -32,7 +32,7 @@ const INITIAL_PRODUCTS = [
         oldPrice: 150.00,
         badge: 'Oferta',
         descripcion: 'Lámpara tubular con diseño rayado y efecto tornillo, ideal para espacios industriales.',
-        img: 'img/productos/Lamp_004_Tubular_Rayada_Tornillo/Lamp_Tubular_Rayada_Tornillo_15.webp'
+        img: 'img/productos/Lamp_004_Tubular_Rayada_Tornillo/Lamp_Tubular_Rayada_Tornillo_14.webp'
     },
     {
         nombre: 'Tubo Aleatorio',
@@ -40,7 +40,7 @@ const INITIAL_PRODUCTS = [
         oldPrice: 150.00,
         badge: 'Oferta',
         descripcion: 'Lámpara tubular con patrones aleatorios, ideal para espacios creativos.',
-        img: 'img/productos/Lamp_005_Tubular_Aleatorio/Lamp_Tubular_Aleatorio_15a.webp'
+        img: 'img/productos/Lamp_005_Tubular_Aleatorio/Lamp_Tubular_Aleatorio_12.webp'
     },
     {
         nombre: 'Tubo Rayas Torcidas',
@@ -48,7 +48,7 @@ const INITIAL_PRODUCTS = [
         oldPrice: 150.00,
         badge: 'Oferta',
         descripcion: 'Lámpara tubular con diseño rayado y torcido, ideal para espacios modernos.',
-        img: 'img/productos/Lamp_006_Tubular_Rayada_Torcida/Lamp_Rayada_Torcida_15.webp'
+        img: 'img/productos/Lamp_006_Tubular_Rayada_Torcida/Lamp_Rayada_Torcida_14b.webp'
     },
     {
         nombre: 'Canasta Lumina',
@@ -64,7 +64,7 @@ const INITIAL_PRODUCTS = [
         oldPrice: 220.00,
         badge: 'Nuevo',
         descripcion: 'Lámpara con diseño de huevo y patrones aleatorios, ideal para espacios creativos.',
-        img: 'img/productos/Lamp_011_Huevo_Aleatorio/Lamp_Huevo_Aleatorio_15.webp'
+        img: 'img/productos/Lamp_011_Huevo_Aleatorio/Lamp_Huevo_Aleatorio_13a.webp'
     },
     {
         nombre: 'Rostro Lumina',
@@ -72,7 +72,7 @@ const INITIAL_PRODUCTS = [
         oldPrice: 220.00,
         badge: 'Nuevo',
         descripcion: 'Lámpara con diseño de rostro fragmentado, ideal para espacios artísticos.',
-        img: 'img/productos/Lamp_020_Rostro_Fragmentado/lamp_Rostro_Fragmentado_15.webp'
+        img: 'img/productos/Lamp_020_Rostro_Fragmentado/lamp_Rostro_Fragmentado_16.webp'
     }
 ];
 
