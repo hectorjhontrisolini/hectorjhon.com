@@ -12,14 +12,20 @@
     <div class="max-w-6xl mx-auto">
         <!-- Header -->
         <div class="flex justify-between items-center mb-6">
-            <h1 class="text-2xl font-bold text-slate-800">Panel de Administración</h1>
-            <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-600 transition">Cerrar Sesión</button>
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">Panel de Administración</h1>
+                <p class="text-xs text-slate-500">Lumina3D · Moneda PEN (S/)</p>
+            </div>
+            <button id="logout-btn" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-600 transition">Cerrar Sesión</button>
         </div>
+
+        <!-- Mensajes de estado -->
+        <div id="admin-alert" class="hidden mb-4 px-4 py-3 rounded-lg text-sm font-medium border"></div>
 
         <!-- Pestañas -->
         <div class="flex gap-4 mb-6 border-b border-gray-200">
-            <button onclick="switchTab('orders')" id="tab-orders" class="px-4 py-2 text-indigo-600 border-b-2 border-indigo-600 font-bold">Pedidos</button>
-            <button onclick="switchTab('products')" id="tab-products" class="px-4 py-2 text-gray-500 hover:text-indigo-600 font-bold transition">Productos</button>
+            <button id="tab-orders" class="px-4 py-2 text-indigo-600 border-b-2 border-indigo-600 font-bold">Pedidos</button>
+            <button id="tab-products" class="px-4 py-2 text-gray-500 hover:text-indigo-600 font-bold transition">Productos</button>
         </div>
 
         <!-- SECCIÓN PEDIDOS -->
@@ -29,8 +35,8 @@
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Cliente</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Items</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Items y Subtotales</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total (S/)</th>
                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Estado</th>
                     </tr>
                 </thead>
@@ -38,19 +44,63 @@
             </table>
         </div>
 
-        <!-- SECCIÓN PRODUCTOS (NUEVA) -->
+        <!-- SECCIÓN PRODUCTOS -->
         <div id="section-products" class="hidden space-y-6">
-            <!-- Formulario para Añadir -->
+            <!-- Formulario para Añadir / Editar -->
             <div class="bg-white p-6 rounded-xl shadow border border-gray-100">
-                <h2 class="text-lg font-bold mb-4 text-slate-800">Añadir Nuevo Producto</h2>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 id="product-form-title" class="text-lg font-bold text-slate-800">Añadir Nuevo Producto</h2>
+                    <button type="button" id="product-cancel-btn" class="hidden text-sm text-slate-600 hover:text-slate-900 underline">Cancelar edición</button>
+                </div>
+
                 <form id="product-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input type="text" id="p-nombre" placeholder="Nombre (Ej: Lámpara Luna)" required class="border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500">
-                    <input type="number" step="0.01" id="p-precio" placeholder="Precio actual (Ej: 45.00)" required class="border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500">
-                    <input type="number" step="0.01" id="p-oldPrice" placeholder="Precio anterior (Opcional)" class="border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500">
-                    <input type="text" id="p-badge" placeholder="Etiqueta (Ej: Nuevo, -20%)" class="border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500">
-                    <input type="url" id="p-img" placeholder="URL de la Imagen (Ej: https://...)" required class="border p-2 rounded-lg col-span-1 md:col-span-2 focus:ring-2 focus:ring-indigo-500">
-                    <textarea id="p-desc" placeholder="Descripción corta" required class="border p-2 rounded-lg col-span-1 md:col-span-2 focus:ring-2 focus:ring-indigo-500"></textarea>
-                    <button type="submit" class="bg-indigo-600 text-white py-2 rounded-lg font-bold col-span-1 md:col-span-2 hover:bg-indigo-700 transition shadow-md">Guardar Producto</button>
+                    <input type="hidden" id="p-id" value="">
+
+                    <div>
+                        <label for="p-nombre" class="block text-xs font-semibold text-gray-600 mb-1">Nombre *</label>
+                        <input type="text" id="p-nombre" placeholder="Ej: Luna Lumina" required class="w-full border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label for="p-badge" class="block text-xs font-semibold text-gray-600 mb-1">Etiqueta / Badge (opcional)</label>
+                        <input type="text" id="p-badge" placeholder="Ej: Nuevo, Oferta, Top ventas" class="w-full border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label for="p-precio" class="block text-xs font-semibold text-gray-600 mb-1">Precio actual (S/) *</label>
+                        <input type="number" step="0.01" min="0.01" id="p-precio" placeholder="Ej: 89.00" required class="w-full border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label for="p-oldPrice" class="block text-xs font-semibold text-gray-600 mb-1">Precio anterior (S/, opcional)</label>
+                        <input type="number" step="0.01" min="0.01" id="p-oldPrice" placeholder="Ej: 150.00" class="w-full border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <!-- Imagen: subida a Cloudinary o ruta manual -->
+                    <div class="col-span-1 md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 items-end bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="md:col-span-2 space-y-2">
+                            <label for="p-img" class="block text-xs font-semibold text-gray-600">URL o ruta local de la imagen *</label>
+                            <input type="text" id="p-img" placeholder="https://... o img/productos/Lamp_001_Luna/Lamp_Luna_Mediano_15.webp" required class="w-full border p-2 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500">
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <label for="p-img-file" class="inline-flex items-center gap-2 bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer hover:bg-slate-700 transition">
+                                    <i class="fas fa-cloud-upload-alt"></i> Subir a Cloudinary
+                                </label>
+                                <input type="file" id="p-img-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+                                <span id="upload-status" class="text-xs text-slate-500">JPG, PNG o WebP (máx. 5 MB)</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center md:justify-end">
+                            <img id="p-img-preview" src="" alt="Vista previa" class="hidden w-24 h-24 rounded-lg object-cover border border-gray-200 bg-white">
+                        </div>
+                    </div>
+
+                    <div class="col-span-1 md:col-span-2">
+                        <label for="p-desc" class="block text-xs font-semibold text-gray-600 mb-1">Descripción *</label>
+                        <textarea id="p-desc" rows="2" placeholder="Descripción corta del producto" required class="w-full border p-2 rounded-lg focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+                    <button type="submit" id="product-submit-btn" class="bg-indigo-600 text-white py-2.5 rounded-lg font-bold col-span-1 md:col-span-2 hover:bg-indigo-700 transition shadow-md">Guardar Producto</button>
                 </form>
             </div>
 
@@ -60,9 +110,9 @@
                     <thead class="bg-gray-50">
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Imagen</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nombre</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Precio</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acción</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Producto</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Precio (S/)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
                         </tr>
                     </thead>
                     <tbody id="products-table" class="bg-white divide-y divide-gray-200"></tbody>
